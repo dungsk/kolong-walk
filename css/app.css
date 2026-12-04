@@ -1,0 +1,43 @@
+/* 코롱이 산책: a green trail on top, habits in the card below */
+:root{--sky:#e6f4df;--sky-2:#f6fbf2;--grass:#7cc47a;--grass-soft:#dff1d6}
+.status-top{margin:0 0 6px;min-height:1.6em}
+
+/* the trail: Korong moves from the left edge (nothing done) to the flag (all done) */
+.trail{position:relative;height:128px;margin:4px 0 0;border-radius:22px;overflow:hidden;
+  background:linear-gradient(180deg,#f4fbff 0,#e9f6ff 55%,var(--grass-soft) 55%,#cfe9c2 100%)}
+.trail .hill{position:absolute;left:-10%;right:-10%;bottom:30%;height:60px;border-radius:50% 50% 0 0;background:#d6efcb;opacity:.8}
+.trail .path{position:absolute;left:4%;right:4%;bottom:22px;border-top:4px dotted #b89f7a;opacity:.7}
+.trail .flag{position:absolute;right:3%;bottom:26px;font-family:var(--display);font-size:.8rem;color:#fff;background:var(--blush);border-radius:6px 6px 6px 0;padding:.1em .45em}
+.trail.done .flag{background:var(--navy)}
+#walker{position:absolute;bottom:12px;width:76px;height:76px;object-fit:contain;transition:left .9s ease-in-out;transform-origin:50% 100%}
+#walker.back{transform:scaleX(-1)}
+#walker.step{animation:step .9s ease-in-out}
+@keyframes step{0%,50%,100%{translate:0 0}25%,75%{translate:0 -8px}}
+@media (prefers-reduced-motion:reduce){#walker{transition:none}#walker.step{animation:none}}
+.walksay{margin:10px 0 14px;display:inline-block;border-radius:16px 16px 16px 4px}
+
+.card h3{margin:0 0 10px;font-family:var(--display);font-weight:400;font-size:1.15rem;color:var(--navy)}
+.row.end{justify-content:flex-end}
+
+/* habits: big tap rows */
+.habit{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.75em .9em;margin-bottom:8px;cursor:pointer;font-size:1.05rem}
+.habit .tick{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:700;color:#fff}
+.habit[aria-pressed="true"]{background:var(--grass-soft);border-color:transparent}
+.habit[aria-pressed="true"] .tick{background:var(--grass);border-color:var(--grass)}
+.habit .hname{flex:1;min-width:0}
+.habit small{font-family:var(--display);color:var(--ink-soft);font-size:.85rem;white-space:nowrap}
+
+/* editing */
+.erow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.erow input{flex:1;min-width:0;font:inherit;padding:.55em .7em;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.erow .linkbtn{flex:none}
+.suggest{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip2{border:1px dashed var(--grass);background:#fff;color:var(--ink);border-radius:999px;padding:.3em .75em;cursor:pointer;font-size:.88rem}
+
+/* week dots */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.wday{background:none;border:0;padding:4px 0;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--display);color:var(--ink-soft);font-size:.85rem}
+.wday i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#fff;font-size:.8rem}
+.wday.today span{color:var(--navy)}
+.wday.sel{background:var(--grass-soft)}
+.wday:disabled{opacity:.35;cursor:default}
